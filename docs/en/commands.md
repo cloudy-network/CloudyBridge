@@ -34,7 +34,7 @@ Rights are checked when the action runs, not only when a menu opens.
 
 | Command | Description |
 |---|---|
-| `reg <gamertag>` | Register your own gamertag to your WhatsApp number. Registering another one replaces the old one, and the old one keeps its data. If the old gamertag is online it is kicked with a message to rejoin with the new one. In-game: `reg <number> <gamertag>`. |
+| `reg <gamertag>` | Register your own gamertag to your WhatsApp number. Registering another one replaces the old one, and the old one keeps its data. If the old gamertag is online it is kicked with a message to rejoin with the new one. Only from WhatsApp: in-game anybody could type any number. |
 | `list` | Who is online, grouped by dimension, with platform, game mode and operator marks. |
 | `player <gamertag / ID / number>` | The player card: gamertags, clan, last online, registration time, ban or mute state, war team. |
 | `stats` | TPS, days played, in-game time, weather and entities per dimension. |
@@ -149,10 +149,10 @@ These manage the connection and are not add-on commands.
 
 These exist as `/cloudy:<name>`:
 
-`reg`, `ban`, `unban`, `mute`, `unmute`, `database`, `player`, `clan`, `chest`, `war`, `config`, `reset`, `stats`,
+`ban`, `unban`, `mute`, `unmute`, `database`, `player`, `clan`, `chest`, `war`, `config`, `reset`, `stats`,
 `tags`, `props`, `equip`, `inventory`, `coor`, `ender`, `menu`, `lang`.
 
-These do **not** have one: `say`, `list`, `cloudy`, `export`, `import`, `kick` and `allowlist`. The last two would
+These do **not** have one: `reg` (registration is WhatsApp only), `say`, `list`, `cloudy`, `export`, `import`, `kick` and `allowlist`. The last two would
 clash with the vanilla commands of the same name and make the console warn; use `!kick` and `!allowlist` in chat, or
 WhatsApp. Slash commands need no cheats.
 

@@ -34,7 +34,7 @@ Hak diperiksa saat aksi dijalankan, bukan hanya saat menu dibuka.
 
 | Command | Keterangan |
 |---|---|
-| `reg <gamertag>` | Daftarkan gamertag Anda ke nomor WhatsApp Anda. Mendaftar yang lain menggantikan yang lama, dan yang lama tetap menyimpan datanya. Kalau gamertag lama sedang online, ia dikick dengan pesan untuk masuk lagi memakai yang baru. Di game: `reg <nomor> <gamertag>`. |
+| `reg <gamertag>` | Daftarkan gamertag Anda ke nomor WhatsApp Anda. Mendaftar yang lain menggantikan yang lama, dan yang lama tetap menyimpan datanya. Kalau gamertag lama sedang online, ia dikick dengan pesan untuk masuk lagi memakai yang baru. Hanya dari WhatsApp: di game siapa pun bisa mengetik nomor apa saja. |
 | `list` | Siapa yang online, dikelompokkan per dimensi, dengan platform, game mode, dan tanda operator. |
 | `player <gamertag / ID / nomor>` | Kartu pemain: gamertag, clan, terakhir online, waktu registrasi, status ban atau mute, team war. |
 | `stats` | TPS, hari bermain, waktu di game, cuaca, dan entitas per dimensi. |
@@ -149,10 +149,10 @@ Ini mengelola koneksi dan bukan command add-on.
 
 Yang tersedia sebagai `/cloudy:<nama>`:
 
-`reg`, `ban`, `unban`, `mute`, `unmute`, `database`, `player`, `clan`, `chest`, `war`, `config`, `reset`, `stats`,
+`ban`, `unban`, `mute`, `unmute`, `database`, `player`, `clan`, `chest`, `war`, `config`, `reset`, `stats`,
 `tags`, `props`, `equip`, `inventory`, `coor`, `ender`, `menu`, `lang`.
 
-Yang **tidak** punya: `say`, `list`, `cloudy`, `export`, `import`, `kick`, dan `allowlist`. Dua yang terakhir akan
+Yang **tidak** punya: `reg` (registrasi hanya lewat WhatsApp), `say`, `list`, `cloudy`, `export`, `import`, `kick`, dan `allowlist`. Dua yang terakhir akan
 bentrok dengan command bawaan Minecraft yang bernama sama dan membuat console memberi peringatan; pakai `!kick` dan
 `!allowlist` di chat, atau lewat WhatsApp. Slash command tidak membutuhkan cheat.
 
