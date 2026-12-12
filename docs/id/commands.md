@@ -143,6 +143,7 @@ Ini mengelola koneksi dan bukan command add-on.
 | `/mc admin` | Tampilkan super admin dan nomor yang di-promote. |
 | `/mc server [host:port]` | Tampilkan atau simpan alamat server. |
 | `/mc status` | Status online server yang tersimpan. |
+| `/mc addon` | Kartu berisi rilis terbaru, dokumentasi, dan link unduhan repositori ini. |
 
 ## Slash command
 

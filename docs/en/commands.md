@@ -143,6 +143,7 @@ These manage the connection and are not add-on commands.
 | `/mc admin` | Show the super admin and the promoted numbers. |
 | `/mc server [host:port]` | Show or save the server address. |
 | `/mc status` | Online status of the saved server. |
+| `/mc addon` | A card with the latest release, the documentation and the download link of this repository. |
 
 ## Slash commands
 
