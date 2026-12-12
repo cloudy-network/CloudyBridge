@@ -27,16 +27,6 @@ dan jalankan command server apa pun, dari ponsel atau dari dalam game.
 | **Keamanan data** | Semua disimpan di world; format lama dipindahkan otomatis; `export` dan `import` menyalin data. |
 | **Pemberitahuan update** | Console server memberi tahu kalau ada rilis yang lebih baru. |
 
-## Cara kerja
-
-```
-Grup WhatsApp  ->  Bot Cloudy  ->  web API  ->  mc-api  <-  add-on (polling tiap 3 detik)
-   /mc list                                                    menjalankan, lalu mengirim jawaban
-```
-
-Add-on tidak membuka port. Ia menanyakan ke `mc-api` apakah ada command yang menunggu setiap beberapa detik,
-menjalankannya, lalu mengirim hasilnya. Bot mengubah hasil itu menjadi pesan WhatsApp yang mudah dibaca.
-
 ## Dokumentasi
 
 | Halaman | Isi |

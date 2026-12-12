@@ -27,16 +27,6 @@ run wars, manage clans, and run any server command, from your phone or from insi
 | **Data safety** | Everything is stored in the world; old formats migrate by themselves; `export` and `import` copy the data. |
 | **Update notice** | The server console tells you when a newer release exists. |
 
-## How it works
-
-```
-WhatsApp group  ->  Cloudy bot  ->  web API  ->  mc-api  <-  add-on (polls every 3 seconds)
-   /mc list                                                       runs it, sends the answer back
-```
-
-The add-on never opens a port. It asks `mc-api` for waiting commands every few seconds, runs them, and posts the
-result. The bot turns the result into a readable WhatsApp message.
-
 ## Documentation
 
 | Page | Contents |
