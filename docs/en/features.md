@@ -14,13 +14,13 @@ language and clan.
   `joinTimeout`, with a message that points to your group link. Banned players are always removed.
 - Everything else keeps running whatever the allowlist says: every player that joins is recorded, their inventory is
   saved when they leave, and chests are tracked.
-- A gamertag must start with a letter and has at most 20 characters. A gamertag already registered to another number,
+- A gamertag must start with a letter and can have at most 20 characters. A gamertag already registered to another number,
   or banned, is refused.
 
 ### Changing gamertag
 
 When someone registers a new gamertag, the old one is not lost. It becomes a **dummy** record with the numbers that used
-it, keeps its saved data, and shows in `player` and `database`. If someone uses it again, the data comes back. If the
+it, keeps its saved data, and shows in `player`. If someone uses it again, the data comes back. If the
 old gamertag is online at that moment, it is kicked with a message to rejoin with the new one.
 
 ### Dummies
@@ -67,8 +67,8 @@ A war event divides players into teams and runs a timed hardcore round. See [War
 2. Give each team a spawn point, a name colour and a chat colour.
 3. Optionally set the dimension, the number of respawns (`maxspawn`), the hardcore start time and the messages.
 4. `war start` divides everyone over the teams and starts. Players who join later are added with `war update`.
-5. During the war, above each player's hotbar they see the number of living players per team and their own remaining
-   respawns, refreshed every two seconds.
+5. During the war, each player sees the number of living players per team and their own remaining respawns above
+   the hotbar, refreshed every two seconds.
 6. In hardcore, a team wins when no member of the other teams is alive (dead or banned). The war stops at once and the
    winner is saved in `war config`.
 7. When it ends (a winner, `war stop` or `war reset`), players return to survival with no team tag. Players who were
@@ -92,6 +92,8 @@ Type `!menu` (the prefix you set), `/cloudy:menu`, or use the **cat item** (`/gi
 - **Everyone** gets **Notes** (up to a limit, private to the gamertag), **My Language**, and **About**.
 - **Admins** also get **Players** (pick a player to inspect or moderate, give or remove the `admin` tag), **Allowlist**,
   **Chests**, **War**, **Server** (online list, statistics, broadcast, reset) and **Settings**.
+- At the top of the menu everyone sees whether The End is open (and the Nether, once `netherOpen` is set), and when it opens while it is closed. Admins also see
+  the number of players online, the allowlist state and the war state.
 - The menu runs the same commands as chat and WhatsApp, so the rules and answers are the same.
 
 ## Languages
@@ -100,13 +102,13 @@ English and Indonesian. Each person chooses their own with `lang`, or in the men
 of their phone number prefix applies (62 is Indonesian), and otherwise the `language` of the server. Notices a player
 reads (ban, kick, mute, join) use that player's language. New languages can be added by copying a file in `scripts/lang`.
 
-## Announcements for updates
+## Update notifications
 
 When the server starts, the add-on reads `version.json` of this repository. If a newer release exists, the console
 shows:
 
-```
-</> Update Available, Check Out https://github.com/CloudyBridge/release
+```text
+</> Update Available, Check Out https://github.com/cloudy-network/CloudyBridge/releases
 ```
 
 If the server cannot reach the internet, nothing is shown. The check happens once per start.
@@ -115,14 +117,14 @@ If the server cannot reach the internet, nothing is shown. The check happens onc
 
 All data is kept inside the world, in dynamic properties:
 
-| Data | What |
-|---|---|
-| Records | One per person: gamertags, ban and mute, language, clan, war team |
-| Snapshots | One per gamertag: position, inventory, ender chest, equipment |
-| History | Which numbers used a gamertag |
-| Notes | Private notes per gamertag |
-| Chests | One per tracked chest |
-| Clans, war, events, config | One each |
+| Data                       | What                                                              |
+| -------------------------- | ----------------------------------------------------------------- |
+| Records                    | One per person: gamertags, ban and mute, language, clan, war team |
+| Snapshots                  | One per gamertag: position, inventory, ender chest, equipment     |
+| History                    | Which numbers used a gamertag                                     |
+| Notes                      | Private notes per gamertag                                        |
+| Chests                     | One per tracked chest                                             |
+| Clans, war, events, config | One each                                                          |
 
 Data of older versions is moved to this format once, automatically; the old data stays as a backup until
 `reset backup`. A world copy is still the real backup: copy the world folder before you update or reset.
@@ -146,8 +148,6 @@ group, because it holds every player's number. `/mc import` puts the data of suc
 
 - The key between the add-on and the relay must be 16 characters or longer; weak keys are refused and warned about.
 - Admin rights are checked when an action runs, not only when a menu opens.
-- Raw Minecraft commands typed with the prefix (`!gamemode ...`) work for operators only, not for the `admin` tag or
-  the whitelist.
 - A message that starts with the prefix but is not allowed for the sender is **not** blocked and gets no warning, so
   other add-ons that use the same prefix can still read it.
 - The relay only answers registered servers, compares keys in constant time, and limits repeated wrong keys.

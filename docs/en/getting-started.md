@@ -8,11 +8,11 @@ This page takes you from nothing to a connected server.
 
 ## 1. Register for premium access
 
-Message the Cloudy bot at `+62 851-7986-2199` and use the `?premium` command.
+Register and buy at least a premium plan on the [Cloudy API website](https://cloudy.nzroot.com/#/plan).
 
 ## 2. Create the two groups
 
-You need two WhatsApp groups, with any names:
+You need two WhatsApp groups, with any names you like:
 
 - **Admin group**: where you and your server admins control the server. Server commands are for the super admin and
   the numbers promoted with `/mc promote`. `/mc auth`, `/mc export` and `/mc import` only work here.
@@ -30,7 +30,7 @@ Always the admin group first.
 1. In the admin group: `/mc init admin`. The bot answers with your **server ID**. You need it for the config.
 2. In the forum group: `/mc init forum`.
 
-<img src="https://github.com/user-attachments/assets/25fef158-6103-4545-9649-40c1e5dc6459" width="250px">  <img src="https://github.com/user-attachments/assets/64320ae2-d19d-4fc0-9aa1-bbe9024a9cd6" width="250px">
+<img src="https://github.com/user-attachments/assets/25fef158-6103-4545-9649-40c1e5dc6459" width="250px"> <img src="https://github.com/user-attachments/assets/64320ae2-d19d-4fc0-9aa1-bbe9024a9cd6" width="250px">
 
 The person who runs `init admin` becomes the **super admin**. They can promote other numbers with `/mc promote @member`
 and remove them with `/mc demote @member`.
@@ -39,7 +39,7 @@ and remove them with `/mc demote @member`.
 
 In the admin group:
 
-```
+```text
 /mc auth <a random key of at least 16 characters>
 ```
 
@@ -54,10 +54,10 @@ characters are refused, and the add-on warns in the console when its own key is 
 Open the [Releases](https://github.com/cloudy-network/CloudyBridge/releases) page. Each release is named after its date
 (for example `2026/12/12`) and contains:
 
-| File | Contents |
-|---|---|
-| `CloudyBridge.mcaddon` | Both packs in one file (behavior pack and resource pack) |
-| `CloudyBridge_BP.mcpack` | The behavior pack only |
+| File                     | Contents                                                                  |
+| ------------------------ | ------------------------------------------------------------------------- |
+| `CloudyBridge.mcaddon`   | Both packs in one file (behavior pack and resource pack)                  |
+| `CloudyBridge_BP.mcpack` | The behavior pack only                                                    |
 | `CloudyBridge_RP.mcpack` | The resource pack only (the inventory, ender chest and equipment screens) |
 
 The files are ordinary zip archives. For a dedicated server, extract them.
@@ -113,13 +113,13 @@ works; those screens fall back to plain forms.
 ### Operators
 
 Players who are **operators** (`/op`) and players with the `admin` tag, or listed in `whitelist` in the config, can use
-the in-game menu and commands. See [Commands](commands.md#who-may-use-what).
+the in-game menu and commands. See [Commands](commands.md#access).
 
 ## 7. Start the server
 
 Start Minecraft. In the console you should see:
 
-```
+```text
 </> Connected
 ```
 
@@ -130,16 +130,16 @@ in the admin group. See [Troubleshooting](troubleshooting.md).
 
 In the admin group:
 
-| Do this | To |
-|---|---|
-| `/mc list` | Check the connection: shows who is online |
-| `/mc allowlist true` | Only registered players stay on the server |
+| Do this                            | To                                                           |
+| ---------------------------------- | ------------------------------------------------------------ |
+| `/mc list`                         | Check the connection: shows who is online                    |
+| `/mc allowlist true`               | Only registered players can play on the server               |
 | `/mc server <ip or domain>:<port>` | Save the server address, so `/mc status` can show its status |
-| `/mc status` | Server status without any parameter |
+| `/mc status`                       | Server status without any parameter                          |
 
 In the forum group, tell your members to register:
 
-```
+```text
 /mc reg <gamertag>
 ```
 

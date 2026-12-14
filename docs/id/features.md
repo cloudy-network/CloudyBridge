@@ -11,7 +11,7 @@ terikat ke nomor WhatsApp mereka, berisi gamertag, gamertag alternatif, gamertag
 bahasa, dan clan.
 
 - Dengan `allowlist true`, siapa pun yang belum terdaftar (dan tidak ditambahkan manual) dikeluarkan setelah waktu
-  percobaan `joinTimeout`, dengan pesan yang mengarah ke link grup Anda. Pemain yang dibanned selalu dikeluarkan.
+  percobaan `joinTimeout`, dengan pesan yang mengarah ke link grup kamu. Pemain yang dibanned selalu dikeluarkan.
 - Hal lain tetap berjalan apa pun status allowlist: setiap pemain yang masuk dicatat, inventory-nya disimpan saat
   mereka keluar, dan chest dilacak.
 - Gamertag harus diawali huruf dan maksimal 20 karakter. Gamertag yang sudah terdaftar di nomor lain, atau dibanned,
@@ -20,7 +20,7 @@ bahasa, dan clan.
 ### Mengganti gamertag
 
 Saat seseorang mendaftarkan gamertag baru, yang lama tidak hilang. Ia menjadi catatan **dummy** dengan nomor-nomor yang
-pernah memakainya, tetap menyimpan datanya, dan terlihat di `player` dan `database`. Kalau ada yang memakainya lagi,
+pernah memakainya, tetap menyimpan datanya, dan terlihat di `player`. Kalau ada yang memakainya lagi,
 datanya kembali. Kalau gamertag lama sedang online saat itu, ia dikick dengan pesan untuk masuk lagi memakai yang baru.
 
 ### Dummy
@@ -54,8 +54,8 @@ catatan tiap pemain.
 
 - `clan add`, `clan join`, `clan leave`, `clan list`, `clan list <sebagian nama>` terbuka untuk member terdaftar.
 - `clan remove` untuk pembuat clan atau admin. Anggota menjadi tanpa clan, dan nama clan bebas dipakai lagi.
-- Bergabung ke clan lain berarti pindah: gamertag dan nomor Anda ikut pindah.
-- `clan list` di WhatsApp dikirim sebagai kartu dengan foto grup Anda. `clan list white` menemukan `WhiteCloud` dan
+- Bergabung ke clan lain berarti pindah: gamertag dan nomor kamu ikut pindah.
+- `clan list` di WhatsApp dikirim sebagai kartu dengan foto grup kamu. `clan list white` menemukan `WhiteCloud` dan
   `White Cloud` sekaligus; kalau tepat satu clan yang cocok, hanya anggotanya yang ditampilkan dan deskripsi kartu
   berisi `Nama [jumlah anggota]`.
 - Clan tampil di kartu `player`.
@@ -88,11 +88,13 @@ Chest besar dan keluarga copper chest juga tercakup.
 
 ## Menu
 
-Ketik `!menu` (sesuai prefix Anda), `/cloudy:menu`, atau pakai **item kucing** (`/give @s cloudy:menu`).
+Ketik `!menu` (sesuai prefix kamu), `/cloudy:menu`, atau pakai **item kucing** (`/give @s cloudy:menu`).
 
 - **Semua orang** mendapat **Catatan** (ada batasnya, pribadi untuk gamertag itu), **Bahasa Saya**, dan **Tentang**.
 - **Admin** juga mendapat **Pemain** (pilih pemain untuk diperiksa atau dimoderasi, beri atau cabut tag `admin`),
   **Allowlist**, **Chest**, **War**, **Server** (daftar online, statistik, siaran, reset), dan **Pengaturan**.
+- Di bagian atas menu, semua orang melihat apakah The End sudah dibuka (dan Nether, setelah `netherOpen` diisi), dan kapan dibukanya selama masih tertutup.
+  Admin juga melihat jumlah pemain online, status allowlist, dan status war.
 - Menu menjalankan command yang sama dengan chat dan WhatsApp, jadi aturan dan jawabannya sama.
 
 ## Bahasa
@@ -107,8 +109,8 @@ file di `scripts/lang`.
 Saat server dimulai, add-on membaca `version.json` di repositori ini. Kalau ada rilis yang lebih baru, console
 menampilkan:
 
-```
-</> Update Available, Check Out https://github.com/CloudyBridge/release
+```text
+</> Update Available, Check Out https://github.com/cloudy-network/CloudyBridge/releases
 ```
 
 Kalau server tidak terhubung ke internet, tidak ada yang ditampilkan. Pemeriksaan hanya sekali setiap start.
@@ -117,14 +119,14 @@ Kalau server tidak terhubung ke internet, tidak ada yang ditampilkan. Pemeriksaa
 
 Semua data disimpan di dalam world, sebagai dynamic property:
 
-| Data | Isi |
-|---|---|
-| Catatan | Satu per orang: gamertag, ban dan mute, bahasa, clan, team war |
-| Snapshot | Satu per gamertag: posisi, inventory, ender chest, equipment |
-| Riwayat | Nomor mana yang pernah memakai sebuah gamertag |
-| Catatan pribadi | Catatan pribadi per gamertag |
-| Chest | Satu per chest yang dilacak |
-| Clan, war, event, config | Satu untuk masing-masing |
+| Data                     | Isi                                                            |
+| ------------------------ | -------------------------------------------------------------- |
+| Catatan                  | Satu per orang: gamertag, ban dan mute, bahasa, clan, team war |
+| Snapshot                 | Satu per gamertag: posisi, inventory, ender chest, equipment   |
+| Riwayat                  | Nomor mana yang pernah memakai sebuah gamertag                 |
+| Catatan pribadi          | Catatan pribadi per gamertag                                   |
+| Chest                    | Satu per chest yang dilacak                                    |
+| Clan, war, event, config | Satu untuk masing-masing                                       |
 
 Data versi lama dipindahkan ke format ini sekali, otomatis; data lama tetap ada sebagai cadangan sampai
 `reset backup`. Salinan world tetap menjadi cadangan yang sebenarnya: salin folder world sebelum memperbarui atau
@@ -132,7 +134,7 @@ mereset.
 
 ## Export dan import
 
-`/mc export` menyalin semua data add-on ke satu file JSON. Bot mengirim file itu ke **chat pribadi Anda**, tidak pernah
+`/mc export` menyalin semua data add-on ke satu file JSON. Bot mengirim file itu ke **chat pribadi kamu**, tidak pernah
 ke grup, karena isinya nomor semua pemain. `/mc import` mengembalikan data dari file seperti itu.
 
 - `/mc import`: hanya menambahkan yang belum ada. Data yang sudah ada di world dipertahankan.
@@ -147,10 +149,8 @@ ke grup, karena isinya nomor semua pemain. `/mc import` mengembalikan data dari 
 
 ## Keamanan
 
-- Kunci antara add-on dan relay minimal 16 karakter; kunci yang lemah ditolak dan diberi peringatan.
+- Kunci antara add-on minimal 16 karakter; kunci yang lemah ditolak dan diberi peringatan.
 - Hak admin diperiksa saat aksi dijalankan, bukan hanya saat menu dibuka.
-- Command Minecraft mentah yang diketik dengan prefix (`!gamemode ...`) hanya untuk operator, bukan untuk tag `admin`
-  atau whitelist.
 - Pesan yang berawalan prefix tetapi tidak boleh dijalankan pengirimnya **tidak** diblokir dan tanpa peringatan,
   sehingga add-on lain yang memakai prefix yang sama tetap bisa membacanya.
 - Relay hanya menjawab server yang terdaftar, membandingkan kunci dalam waktu konstan, dan membatasi kunci salah yang
