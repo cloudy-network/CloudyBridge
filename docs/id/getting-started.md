@@ -59,14 +59,16 @@ Buka halaman [Releases](https://github.com/cloudy-network/CloudyBridge/releases)
 | `CloudyBridge.mcaddon`   | Kedua pack dalam satu file (behavior pack dan resource pack)      |
 | `CloudyBridge_BP.mcpack` | Hanya behavior pack                                               |
 | `CloudyBridge_RP.mcpack` | Hanya resource pack (layar inventory, ender chest, dan equipment) |
+| `CloudyBridge_BP.zip`    | Behavior pack dalam folder `CloudyBridge`, untuk dedicated server |
+| `CloudyBridge_RP.zip`    | Resource pack dalam folder `CloudyBridge`, untuk dedicated server |
 
-File-file ini adalah arsip zip biasa. Untuk dedicated server, ekstrak.
+Untuk dedicated server, pakai kedua file `.zip`.
 
 ## 6. Pasang di server
 
 ### Behavior pack
 
-1. Ekstrak `CloudyBridge_BP.mcpack` ke folder `behavior_packs/CloudyBridge` di server.
+1. Ekstrak `CloudyBridge_BP.zip` di dalam folder `behavior_packs` server. Hasilnya folder `behavior_packs/CloudyBridge`.
 2. Buka `scripts/config.js` di dalamnya dan isi minimal `server` (server ID dari langkah 3) dan `auth` (kunci dari
    langkah 4). Semua opsi ada di [Konfigurasi](configuration.md).
 3. Di folder world (`worlds/<NamaWorld>/`) buat atau buka `world_behavior_packs.json` lalu tambahkan pack. Pakai `uuid`
@@ -105,7 +107,7 @@ File-file ini adalah arsip zip biasa. Untuk dedicated server, ekstrak.
 Resource pack menggambar layar inventory, ender chest, dan equipment sebagai slot sungguhan. Tanpanya semua tetap
 berfungsi; layar itu memakai form biasa.
 
-1. Ekstrak `CloudyBridge_RP.mcpack` ke `resource_packs/CloudyBridge`.
+1. Ekstrak `CloudyBridge_RP.zip` di dalam `resource_packs`. Hasilnya folder `resource_packs/CloudyBridge`.
 2. Tambahkan ke `world_resource_packs.json` world kamu, dengan `uuid` dan `version` dari `manifest.json`-nya.
 3. Client mengunduhnya saat bergabung. Saat memperbarui pack, naikkan versinya di `manifest.json` dan
    `world_resource_packs.json`, kalau tidak pemain tetap memakai salinan lama.

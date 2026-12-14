@@ -59,14 +59,16 @@ Open the [Releases](https://github.com/cloudy-network/CloudyBridge/releases) pag
 | `CloudyBridge.mcaddon`   | Both packs in one file (behavior pack and resource pack)                  |
 | `CloudyBridge_BP.mcpack` | The behavior pack only                                                    |
 | `CloudyBridge_RP.mcpack` | The resource pack only (the inventory, ender chest and equipment screens) |
+| `CloudyBridge_BP.zip`    | The behavior pack in a `CloudyBridge` folder, for dedicated servers       |
+| `CloudyBridge_RP.zip`    | The resource pack in a `CloudyBridge` folder, for dedicated servers       |
 
-The files are ordinary zip archives. For a dedicated server, extract them.
+For a dedicated server, use the two `.zip` files.
 
 ## 6. Install on the server
 
 ### Behavior pack
 
-1. Extract `CloudyBridge_BP.mcpack` into your server's `behavior_packs/CloudyBridge` folder.
+1. Extract `CloudyBridge_BP.zip` inside your server's `behavior_packs` folder. This creates `behavior_packs/CloudyBridge`.
 2. Open `scripts/config.js` inside it and set at least `server` (the server ID from step 3) and `auth` (the key from
    step 4). All options are in [Configuration](configuration.md).
 3. In your world folder (`worlds/<WorldName>/`) create or open `world_behavior_packs.json` and add the pack. Use the
@@ -105,7 +107,7 @@ The files are ordinary zip archives. For a dedicated server, extract them.
 The resource pack draws the inventory, ender chest and equipment screens as real slots. Without it everything still
 works; those screens fall back to plain forms.
 
-1. Extract `CloudyBridge_RP.mcpack` into `resource_packs/CloudyBridge`.
+1. Extract `CloudyBridge_RP.zip` inside `resource_packs`. This creates `resource_packs/CloudyBridge`.
 2. Add it to `world_resource_packs.json` of your world, with the `uuid` and `version` from its `manifest.json`.
 3. Clients download it when they join. When you update the pack, raise its version in both its `manifest.json` and
    `world_resource_packs.json`, or players keep the cached one.

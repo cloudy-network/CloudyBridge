@@ -40,7 +40,7 @@ Command di game untuk operator, pemain bertag `admin`, dan gamertag di `whitelis
 
 ## Layar inventory tampak polos
 
-Resource pack belum terpasang atau client memakai salinan lama. Pasang `CloudyBridge_RP.mcpack`, daftarkan di
+Resource pack belum terpasang atau client memakai salinan lama. Pasang `CloudyBridge_RP.zip`, daftarkan di
 `world_resource_packs.json`, dan naikkan versinya saat memperbarui.
 
 ## Pemain offline menampilkan data lama

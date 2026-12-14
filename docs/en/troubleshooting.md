@@ -40,7 +40,7 @@ In-game commands are for operators, players with the tag `admin` and gamertags i
 
 ## The inventory screens look plain
 
-The resource pack is not installed or the client has an old copy. Install `CloudyBridge_RP.mcpack`, list it in
+The resource pack is not installed or the client has an old copy. Install `CloudyBridge_RP.zip`, list it in
 `world_resource_packs.json`, and raise its version when you update it.
 
 ## Offline player shows old data
