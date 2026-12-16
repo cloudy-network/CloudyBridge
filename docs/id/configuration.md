@@ -15,28 +15,28 @@ dengan command `config`. Salinan itu hanya dipakai selama `internal` bernilai `t
 
 ```js
 export default {
-  server: "", // Server ID dari inisialisasi grup admin
-  auth: "", // Kunci yang kamu atur dengan /mc auth (minimal 16 karakter)
+  server: '', // Server ID dari inisialisasi grup admin
+  auth: '', // Kunci yang kamu atur dengan /mc auth (minimal 16 karakter)
   timezone: 7, // Selisih UTC untuk waktu di pesan dan pemberitahuan, misalnya 0, -7, 5.5
   whitelist: [], // Gamertag yang boleh memakai command dan menu di game, misalnya ["Steve", "Alex"]
 
   antibot: true, // Pemain dengan tag "bot" dikeluarkan
 
   slashCommands: true, // In Game Slash Command dari add-on
-  prefix: "!", // Prefix command chat, misalnya !ban
-  language: "id", // Bahasa bawaan server: "id" atau "en"
-  gt: "§r§b", // Warna atau teks di depan balasan di game
+  prefix: '!', // Prefix command chat, misalnya !ban
+  language: 'id', // Bahasa bawaan server: "id" atau "en"
+  gt: '§r§b', // Warna atau teks di depan balasan di game
 
-  link: "https://chat.whatsapp.com/xxxx", // Link grup yang ditampilkan ke pemain yang belum terdaftar
+  link: 'https://chat.whatsapp.com/xxxx', // Link grup yang ditampilkan ke pemain yang belum terdaftar
 
   joinTimeout: 60, // Detik pemain yang belum terdaftar boleh bermain sebelum dikeluarkan (allowlist aktif)
   bannedTimeout: 10, // Detik sebelum pemain yang dibanned dikeluarkan
 
-  theEndOpen: "23.59 31/12/2027", // Kapan The End dibuka: HH.mm DD/MM/YYYY
-  theEndNotification: "", // Pesan saat The End tertutup. Kosong mengikuti bahasa
-  netherOpen: "", // Kapan Nether dibuka, format sama. Kosong = selalu dibuka
-  netherNotification: "", // Pesan saat Nether tertutup. Kosong mengikuti bahasa
-  spawn: "default", // Ke mana pemain dikirim saat The End atau Nether tertutup: "X Y Z" atau "default" (0 64 0)
+  theEndOpen: '23.59 31/12/2027', // Kapan The End dibuka: HH.mm DD/MM/YYYY
+  theEndNotification: '', // Pesan saat The End tertutup. Kosong mengikuti bahasa
+  netherOpen: '', // Kapan Nether dibuka, format sama. Kosong = selalu dibuka
+  netherNotification: '', // Pesan saat Nether tertutup. Kosong mengikuti bahasa
+  spawn: 'default', // Ke mana pemain dikirim saat The End atau Nether tertutup: "X Y Z" atau "default" (0 64 0)
 
   playerId: true, // Tulis ID pemain di log console saat masuk dan keluar
   coorJoin: true, // Tulis koordinat di log console saat masuk

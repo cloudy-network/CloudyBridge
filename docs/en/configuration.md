@@ -15,32 +15,32 @@ with the `config` command. That copy is only used while `internal` is `true` (se
 
 ```js
 export default {
-  server: "",       // Server ID from the admin group initialization
-  auth: "",         // The key you set with /mc auth (at least 16 characters)
-  timezone: 7,      // UTC offset used in messages and notices, for example 0, -7, 5.5
-  whitelist: [],    // Gamertags allowed to use in-game commands and the menu, for example ["Steve", "Alex"]
+  server: '', // Server ID from the admin group initialization
+  auth: '', // The key you set with /mc auth (at least 16 characters)
+  timezone: 7, // UTC offset used in messages and notices, for example 0, -7, 5.5
+  whitelist: [], // Gamertags allowed to use in-game commands and the menu, for example ["Steve", "Alex"]
 
-  antibot: true,    // A player with the tag "bot" is kicked
+  antibot: true, // A player with the tag "bot" is kicked
 
   slashCommands: true, // In-game slash commands of the add-on
-  prefix: "!",      // Prefix of chat commands, for example !ban
-  language: "id",   // Default language of the server: "id" or "en"
-  gt: "§r§b",       // Colour or text in front of in-game replies
+  prefix: '!', // Prefix of chat commands, for example !ban
+  language: 'id', // Default language of the server: "id" or "en"
+  gt: '§r§b', // Colour or text in front of in-game replies
 
-  link: "https://chat.whatsapp.com/xxxx", // Group link shown to players who are not registered
+  link: 'https://chat.whatsapp.com/xxxx', // Group link shown to players who are not registered
 
-  joinTimeout: 60,    // Seconds an unregistered player may play before being removed (allowlist on)
-  bannedTimeout: 10,  // Seconds before a banned player is kicked
+  joinTimeout: 60, // Seconds an unregistered player may play before being removed (allowlist on)
+  bannedTimeout: 10, // Seconds before a banned player is kicked
 
-  theEndOpen: "23.59 31/12/2027", // When The End opens: HH.mm DD/MM/YYYY
-  theEndNotification: "",         // Message while The End is closed. Empty follows the language
-  netherOpen: "",                 // When the Nether opens, same format. Empty = always open
-  netherNotification: "",         // Message while the Nether is closed. Empty follows the language
-  spawn: "default",               // Where players go when The End or Nether is closed: "X Y Z" or "default" (0 64 0)
+  theEndOpen: '23.59 31/12/2027', // When The End opens: HH.mm DD/MM/YYYY
+  theEndNotification: '', // Message while The End is closed. Empty follows the language
+  netherOpen: '', // When the Nether opens, same format. Empty = always open
+  netherNotification: '', // Message while the Nether is closed. Empty follows the language
+  spawn: 'default', // Where players go when The End or Nether is closed: "X Y Z" or "default" (0 64 0)
 
-  playerId: true,   // Write the player ID in the console log on join and leave
-  coorJoin: true,   // Write the coordinates in the console log on join
-  coorLeave: true,  // Write the coordinates in the console log on leave
+  playerId: true, // Write the player ID in the console log on join and leave
+  coorJoin: true, // Write the coordinates in the console log on join
+  coorLeave: true, // Write the coordinates in the console log on leave
 };
 ```
 
